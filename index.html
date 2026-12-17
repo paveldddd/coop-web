@@ -115,6 +115,19 @@
   </div>
   <button id="fs" title="На весь екран">⛶</button>
   <script>
+    // Не більше ~60 кадрів на моніторах 120–144 Гц: пропускаємо зайві кадри requestAnimationFrame.
+    // targetFrameRate у Unity тут не годиться — він перемикає гру на setTimeout (нерівні кадри).
+    (function () {
+      var raf = window.requestAnimationFrame.bind(window), step = 1000 / 60, last = 0;
+      window.requestAnimationFrame = function (cb) {
+        return raf(function tick(t) {
+          var el = t - last;
+          if (el < step - 2) return raf(tick);
+          last = el > step * 3 ? t : t - (el % step);
+          cb(t);
+        });
+      };
+    })();
     var canvas = document.querySelector("#unity-canvas");
     var splash = document.querySelector("#splash");
     var fill = document.querySelector("#fill");
@@ -180,15 +193,15 @@
     window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); }); // повернулись «назад» зі старого кешу сторінки
 
     var buildUrl = "Build";
-    var loaderUrl = buildUrl + "/2a00e067197b2b83197ec0b4426a457f.loader.js";
+    var loaderUrl = buildUrl + "/acd41a42946b133caddfb9938cda6092.loader.js";
     var config = {
-      dataUrl: buildUrl + "/f97300371017c0cc383058d41c40f7e9.data",
-      frameworkUrl: buildUrl + "/9429f5c01cd8a35a4acf6e7b87b42491.framework.js",
-      codeUrl: buildUrl + "/89ac6259964061054e198d7179be0a2a.wasm",
+      dataUrl: buildUrl + "/ff892307fe64146a258d8e2915b6ad83.data",
+      frameworkUrl: buildUrl + "/1db2790629606eb6f8e5c19340cf49e7.framework.js",
+      codeUrl: buildUrl + "/bd728780e55f086f05c5cd959f34c2fc.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Курник",
-      productVersion: "0.1.40",
+      productVersion: "0.1.41",
     };
 
     var script = document.createElement("script");
